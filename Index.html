@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamza Luxury Perfumes</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #c5a059;
+            --dark-bg: #0f0f0f;
+            --glass: rgba(255, 255, 255, 0.05);
+            --text-light: #f4f4f4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(0,0,0,0.8);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--primary-gold);
+            text-decoration: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&q=80&w=1600') no-repeat center/cover;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* Product Grid */
+        .products {
+            padding: 80px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--glass);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-gold);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            color: var(--primary-gold);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+
+        .btn {
+            background: var(--primary-gold);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* Footer / Contact */
+        footer {
+            background: #050505;
+            padding: 60px 5%;
+            text-align: center;
+            border-top: 1px solid var(--glass);
+        }
+
+        .contact-info {
+            margin-top: 20px;
+            line-height: 1.8;
+            color: #aaa;
+        }
+
+        .contact-info strong {
+            color: var(--primary-gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero { height: 60vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">HAMZA PERFUMES</a>
+        <div class="cart-icon">🛒</div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Elegance In Every Drop</h1>
+            <p>Discover your signature scent from our premium collection.</p>
+        </div>
+    </section>
+
+    <section class="products" id="shop">
+        <!-- Product 1 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80&w=600" alt="Oud Royal">
+            <h3>Oud Royal</h3>
+            <p class="price">Rs. 4,500</p>
+            <button class="btn" onclick="orderNow('Oud Royal')">Order Now</button>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&q=80&w=600" alt="Ocean Breeze">
+            <h3>Ocean Breeze</h3>
+            <p class="price">Rs. 3,200</p>
+            <button class="btn" onclick="orderNow('Ocean Breeze')">Order Now</button>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1557170334-a9632e77c6e4?auto=format&fit=crop&q=80&w=600" alt="Midnight Musk">
+            <h3>Midnight Musk</h3>
+            <p class="price">Rs. 5,800</p>
+            <button class="btn" onclick="orderNow('Midnight Musk')">Order Now</button>
+        </div>
+    </section>
+
+    <footer>
+        <h2 style="font-family: 'Playfair Display'; color: var(--primary-gold);">Contact Us</h2>
+        <div class="contact-info">
+            <p><strong>Owner:</strong> Hamza</p>
+            <p><strong>Address:</strong> Hussainia Madarsa Road, Shahdadpur</p>
+            <p><strong>WhatsApp/Call:</strong> 0329-8171935</p>
+        </div>
+        <p style="margin-top: 40px; font-size: 0.8rem; color: #555;">&copy; 2026 Hamza Perfumes. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function orderNow(productName) {
+            const message = `Assalam-o-Alaikum Hamza, I want to order ${productName}. Please share details.`;
+            const whatsappUrl = `https://wa.me/923298171935?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Simple scroll animation effect
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                if(cardTop < window.innerHeight - 100) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
